@@ -67,7 +67,10 @@ section#rich-message .author-img { display: block; height: 200px; width: 200px; 
 section#rich-message .author { display: block; text-align:center; margin-top: 1em; }
 section#rich-message .author .name { }
 
-/* ------------------------------ ADDONS ------------------------------ */
+/* ------------------------------
+ADDONS
+------------------------------ */
+
 .fa-blue { color: #2093C3; }
 
 /* ------------------------------ .videoWrapper ------------------------------ */
@@ -139,7 +142,66 @@ button { text-decoration: none; outline: none; -webkit-appearance: button; curso
 
 @media screen and (max-width: 400px) { .mockup-content > span:nth-last-child(2) { width: calc(100% - 210px); } }
 
-/* ------------------------------ Hacks ------------------------------ */
+/* ------------------------------ morph-button ------------------------------ */
+/* Morph Button: Default Styles */
+.morph-button { position: relative; display: block; margin: 0 auto; }
+.morph-button > button { position: relative; }
+.morph-button.open > button { pointer-events: none; }
+.morph-content { pointer-events: none; }
+.morph-button.open .morph-content { pointer-events: auto; }
+
+/* Common styles for overlay and modal type (fixed morph) */
+.morph-button-fixed, .morph-button-fixed .morph-content { width: 300px; height: 80px; }
+.morph-button-fixed > button { z-index: 1000; width: 100%; height: 100%; -webkit-transition: opacity 0.1s 0.5s; transition: opacity 0.1s 0.5s; }
+.morph-button-fixed.open > button { opacity: 0; -webkit-transition: opacity 0.1s; transition: opacity 0.1s; }
+.morph-button-fixed .morph-content { position: fixed; z-index: 900; opacity: 0; -webkit-transition: opacity 0.3s 0.5s, width 0.4s 0.1s, height 0.4s 0.1s, top 0.4s 0.1s, left 0.4s 0.1s, margin 0.4s 0.1s; transition: opacity 0.3s 0.5s, width 0.4s 0.1s, height 0.4s 0.1s, top 0.4s 0.1s, left 0.4s 0.1s, margin 0.4s 0.1s; }
+.morph-button-fixed.open .morph-content { opacity: 1; }
+.morph-button-fixed .morph-content > div { visibility: hidden; height: 0; opacity: 0; -webkit-transition: opacity 0.1s, visibility 0s 0.1s, height 0s 0.1s; transition: opacity 0.1s, visibility 0s 0.1s, height 0s 0.1s; }
+.morph-button-fixed.open .morph-content > div { visibility: visible; height: auto; opacity: 1; -webkit-transition: opacity 0.3s 0.5s; transition: opacity 0.3s 0.5s; }
+.morph-button-fixed.active > button { z-index: 2000; }
+.morph-button-fixed.active .morph-content { z-index: 1900; }
+
+/* Transitions for overlay button and sidebar button */
+.morph-button-overlay .morph-content, .morph-button-sidebar .morph-content { -webkit-transition: opacity 0.3s 0.5s, width 0.4s 0.1s, height 0.4s 0.1s, top 0.4s 0.1s, left 0.4s 0.1s; transition: opacity 0.3s 0.5s, width 0.4s 0.1s, height 0.4s 0.1s, top 0.4s 0.1s, left 0.4s 0.1s; }
+.morph-button-overlay.open .morph-content, .morph-button-sidebar.open .morph-content { -webkit-transition: width 0.4s 0.1s, height 0.4s 0.1s, top 0.4s 0.1s, left 0.4s 0.1s; transition: width 0.4s 0.1s, height 0.4s 0.1s, top 0.4s 0.1s, left 0.4s 0.1s; }
+
+/* Morph Button Style: Overlay */
+.morph-button.morph-button-overlay { margin: 50px auto; }
+.morph-button-overlay .morph-content { overflow: hidden; background: #e85657; }
+.morph-button-overlay.open .morph-content { top: 0 !important; left: 0 !important; width: 100%; height: 100%; }
+
+/* ------------------------------ morph-button-inflow ------------------------------ */
+/* Morph Button Style: In the content flow */
+.morph-button-inflow { overflow: hidden; max-width: 100%; height: 70px; }
+.morph-button-inflow > button { width: 100%; line-height: 70px; }
+.morph-button-inflow .morph-content { position: absolute; top: 0; left: 0; width: 100%; }
+.morph-button-inflow .morph-content .morph-clone { padding: 0; font-size: 2em; line-height: 70px; }
+.morph-button-inflow.open .content-style-social a { -webkit-transform: translateX(0); transform: translateX(0); }
+.morph-button-inflow.open .content-style-social a:nth-child(2) { -webkit-transition-delay: 0.05s; transition-delay: 0.05s; }
+.morph-button-inflow.open .content-style-social a:nth-child(3) { -webkit-transition-delay: 0.1s; transition-delay: 0.1s; }
+
+/* ------------------------------ morph-button-inflow-1 ------------------------------ */
+/* Colors and sizes for individual in flow buttons */
+.morph-button-inflow-1 { width: 100%; max-width: 700px; margin: 2em auto; -webkit-transition: height 0.5s cubic-bezier(0.7,0,0.3,1); transition: height 0.5s cubic-bezier(0.7,0,0.3,1); }
+.morph-button-inflow-1 > button span { visibility: hidden; }
+.morph-button-inflow-1 .morph-content .morph-clone { color:#FFFFFF!important; background:rgb(255,114,41); }
+
+/* ------------------------------ .content-style-form ------------------------------ */
+.content-style-form { position: relative; text-align: left; }
+.content-style-form h2 { margin: 0; padding: 0.4em 0 0.3em; text-align: center; font-weight: 300; font-size: 3.5em; }
+.content-style-form form { padding: 10px 30px; }
+.content-style-form form p { margin: 0 0 5px 0; font-size: 0.7em; }
+.content-style-form label { display: block; padding: 10px 0 0; color: #d5bba4; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+.content-style-form input[type="text"], .content-style-form input[type="password"] { padding: 10px; width: 100%; border: 2px solid #ebd3bd; background: transparent; color: #b09a86; font-weight: 300; font-size: 2.2em; }
+.content-style-form input[type="text"]:focus, .content-style-form input[type="password"]:focus { border-color: #e75854; color: #e75854; }
+.content-style-form input:focus { outline: 0; }
+.content-style-form button { display: block; margin-top: 2.5em; padding: 1.5em; width: 100%; border: none; background:#009600; color:#FFFFFF!important; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; font-size: 1.25em; }
+.content-style-form .icon-close { top: 0; right: 0; color: #ebd3bd; font-size: 75%; }
+.content-style-form .icon-close:hover { color: #e75854; }
+
+/* ------------------------------
+Hacks
+------------------------------ */
 h4.panel-title a { width: 100%; height: 100%; display: block; }
 h4.panel-title a, h4.panel-title a:active { text-decoration: none; }
 h4.panel-title a:hover { text-decoration: underline; }
